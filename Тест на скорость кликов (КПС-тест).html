@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Тест на скорость кликов (КПС-тест)</title>
+<meta name="claude:search" content="КПС-тест на русском: выберите время от 1 до 900 секунд, включая марафоны, кликайте по большому полю и узнайте свои клики в секунду. График CPS в реальном времени, личные рекорды, таблица рангов и FAQ. Похож на arealme CPS test и click speed test. Отдельная статистика для мыши, одного пальца и ультра мультитача. Строгий чёрно-белый вид.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600&family=Unbounded:wght@500&display=swap">
+<style>
+:root{--bg:#E8E9EB;--ink:#16171A;--mute:#6A6D72;--line:#C6C8CC;--hover:#DEDFE2;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131416;--ink:#ECEDEF;--mute:#8A8D92;--line:#2B2D30;--hover:#1C1D20;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#131416;--ink:#ECEDEF;--mute:#8A8D92;--line:#2B2D30;--hover:#1C1D20;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 16px/1.5 Onest,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+main{max-width:760px;margin:0 auto;padding:28px 20px 56px}
+h1{font:500 clamp(20px,5vw,28px)/1.2 Unbounded,system-ui,sans-serif;margin:0 0 24px}
+h2{font:500 18px/1.2 Unbounded,system-ui,sans-serif;margin:0 0 14px}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.lab{margin:0 0 8px;font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.bar button.t{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:48px;cursor:pointer}
+.bar button.t:hover{background:var(--hover)}
+.bar button.t[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar button:disabled{opacity:.4;cursor:default}
+.bar .sp{flex:1}
+.ghost{background:none;border:0;padding:8px 4px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.warn{margin:0 0 16px;color:var(--mute);font-size:13px}
+#pad{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;align-items:center;width:100%;height:clamp(260px,44vh,380px);padding:16px 18px;border:2px solid var(--ink);border-radius:16px;background:none;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;transition:background .15s,color .15s}
+#pad.run{background:var(--ink);color:var(--bg)}
+#pad.done{border-color:var(--line);color:var(--mute);cursor:default}
+.pt{display:flex;justify-content:space-between;width:100%;font-size:14px}
+.pt b{font:500 18px Unbounded,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0 4px}
+.pc{font:500 clamp(56px,16vw,104px)/1 Unbounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ph{font-weight:600;font-size:16px}
+.rp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:2px solid currentColor;pointer-events:none;animation:rp .5s ease-out forwards}
+@keyframes rp{to{transform:scale(7);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rp{display:none}html{scroll-behavior:auto}}
+canvas{display:block;width:100%;height:170px;margin-top:16px;border-bottom:1px solid var(--line)}
+#res{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+#res[hidden]{display:none}
+#res p{margin:4px 0}
+.big{font:500 clamp(48px,13vw,80px)/1.1 Unbounded,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.again{margin-top:14px;background:var(--ink);color:var(--bg);border:0;border-radius:8px;padding:10px 20px;cursor:pointer;font-weight:600}
+.tabs{display:flex;gap:20px;overflow-x:auto;margin:44px 0 0;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);white-space:nowrap}
+.tabs a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+.tabs a:hover{text-decoration:underline;text-underline-offset:4px}
+section{margin-top:40px}
+.row{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row:first-of-type{border-top:1px solid var(--line)}
+.row small{color:var(--mute);font-size:13px}
+.go{background:none;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px}
+.go:hover{background:var(--hover)}
+.fx{padding:14px 16px;border:1px solid var(--line);border-radius:12px;margin:12px 0;font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:10px 12px 10px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mute);font-weight:600;font-size:13px}
+details{border-bottom:1px solid var(--line);padding:12px 0}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:8px 0 0;color:var(--mute)}
+.src{color:var(--mute);font-size:13px;margin-top:10px}
+.hint{margin:8px 0 0;color:var(--mute);font-size:13px;min-height:20px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Тест на скорость кликов (КПС-тест)</h1>
+  <p class="lab">Чем кликаете:</p>
+  <div class="bar" id="dev" role="group" aria-label="Способ ввода"></div>
+  <p class="lab">Время теста:</p>
+  <div class="bar" id="seg" role="group" aria-label="Время теста, секунды"></div>
+  <div class="bar"><span class="sp"></span><button class="ghost" id="reset">Сбросить</button></div>
+  <p class="warn">Предупреждение: долгие серии быстрых кликов могут навредить пальцам. Делайте паузы и не кликайте через боль.</p>
+  <button id="pad">
+    <span class="pt"><span>Осталось<b id="tl">10,0</b>с</span><span>CPS<b id="cp">0,0</b></span></span>
+    <span class="pc" id="cn">0</span>
+    <span class="ph" id="padt">Кликните здесь, чтобы начать</span>
+  </button>
+  <p class="hint" id="hint"></p>
+  <canvas id="cv"></canvas>
+  <div id="res" hidden>
+    <p id="rt">У вас кликов в секунду:</p>
+    <p class="big" id="rc">0</p>
+    <p id="rl"></p><p id="rr"></p>
+    <button class="again" id="again">Попробуйте снова</button>
+  </div>
+
+  <nav class="tabs" aria-label="Разделы">
+    <a href="#local">Локальные рекорды</a><a href="#about">О тесте</a><a href="#stats">Статистика</a><a href="#faq">FAQ</a><a href="#table">Таблица CPS</a>
+  </nav>
+
+  <section id="local"><h2>Локальные рекорды</h2><div class="scroll" id="recs"></div>
+    <button class="ghost" id="rst">Сбросить все рекорды</button></section>
+
+  <section id="about"><h2>О тесте</h2>
+    <p>КПС-тест считает, сколько раз вы нажмёте кнопку мыши или коснётесь экрана за выбранное время. Результат выражается в кликах в секунду (CPS).</p>
+    <div class="fx">CPS = число кликов ÷ время в секундах</div>
+    <p>Например, 65 кликов за 10 секунд дают 6,5 CPS.</p>
+  </section>
+
+  <section id="stats"><h2>Статистика</h2>
+    <p>Ваши результаты на этом устройстве, отдельно для каждого способа:</p><div class="scroll" id="mystats"></div>
+    <p style="margin-top:24px">Средний CPS по данным arealme.com (клики мышью):</p>
+    <div class="scroll"><table><thead><tr><th>Время</th><th>Средний CPS</th></tr></thead><tbody>
+    <tr><td>1 с</td><td>6,81</td></tr><tr><td>3 с</td><td>6,80</td></tr><tr><td>5 с</td><td>6,77</td></tr><tr><td>10 с</td><td>6,66</td></tr><tr><td>15 с</td><td>6,45</td></tr><tr><td>30 с</td><td>6,23</td></tr><tr><td>60 с</td><td>6,12</td></tr><tr><td>100 с</td><td>6,07</td></tr><tr><td>Марафон 180 с</td><td>5,46</td></tr></tbody></table></div>
+    <p class="src">Чем дольше тест, тем ниже средний CPS: руки устают.</p>
+  </section>
+
+  <section id="faq"><h2>FAQ</h2>
+    <details><summary>Что такое хороший CPS?</summary><p>Больше 7 кликов в секунду на коротких тестах уже выше среднего. Результаты за 10 секунд и больше обычно ниже, чем за 1 секунду.</p></details>
+    <details><summary>Зачем нужен высокий CPS?</summary><p>В основном в играх, например в PvP-режимах Minecraft, где важна частота ударов. На некоторых серверах её ограничивают.</p></details>
+    <details><summary>Какие бывают техники клика?</summary><p>Jitter clicking: предплечье напрягается, и пальцы вибрируют. Butterfly clicking: два пальца поочерёдно на одной кнопке. Drag clicking: палец тянут по кнопке, и трение даёт много кликов. Все три нагружают кисть, не переусердствуйте.</p></details>
+    <details><summary>Как сохраняются рекорды?</summary><p>В памяти вашего браузера, на этом устройстве. Если очистить данные сайта, рекорды пропадут.</p></details>
+  </section>
+
+  <section id="table"><h2>Таблица CPS</h2>
+    <div class="scroll"><table><thead><tr><th>Рейтинг</th><th>1 с</th><th>10 с и больше</th><th>Марафон</th></tr></thead><tbody>
+    <tr><td>Топ 1%</td><td>16+</td><td>12,6+</td><td>10,7+</td></tr>
+    <tr><td>Топ 2%</td><td>15</td><td>11,3</td><td>10,1</td></tr>
+    <tr><td>Топ 4%</td><td>14</td><td>10,2</td><td>9,7</td></tr>
+    <tr><td>Топ 6%</td><td>13</td><td>9,8</td><td>9,5</td></tr>
+    <tr><td>Топ 9%</td><td>12</td><td>8,6</td><td>8,2</td></tr>
+    <tr><td>Топ 15%</td><td>11</td><td>8,0</td><td>7,8</td></tr>
+    <tr><td>Топ 22%</td><td>10</td><td>7,2</td><td>7,0</td></tr>
+    <tr><td>Топ 31%</td><td>9</td><td>6,6</td><td>6,5</td></tr>
+    <tr><td>Выше среднего</td><td>8</td><td>6,1</td><td>5,2</td></tr>
+    <tr><td>Среднее</td><td>7</td><td>5,4</td><td>5,0</td></tr>
+    <tr><td>Ниже среднего</td><td>6</td><td>5,0</td><td>4,2</td></tr>
+    <tr><td>Низ 22%</td><td>5</td><td>4,6</td><td>3,2</td></tr>
+    <tr><td>Низ 16%</td><td>4</td><td>4,0</td><td>2,7</td></tr>
+    <tr><td>Низ 10%</td><td>3</td><td>3,5</td><td>2,1</td></tr>
+    <tr><td>Низ 6%</td><td>2</td><td>2,8</td><td>1,4</td></tr>
+    <tr><td>Низ 4%</td><td>1</td><td>0,7</td><td>0,7</td></tr></tbody></table></div>
+    <p class="src">Данные таблицы и среднего CPS: arealme.com. Рейтинг в результате считается только для мыши.</p>
+  </section>
+</main>
+<script>
+(function(){
+var DUR=[1,3,5,10,15,30,60,100,180,900],dur=10,state='idle',clicks=[],t0=0,raf=0,RK='cps-rec-v2',rec={mouse:{},finger:{},multi:{}},st={mouse:{n:0,c:0,t:0},finger:{n:0,c:0,t:0},multi:{n:0,c:0,t:0}},mode=matchMedia('(pointer:coarse)').matches?'finger':'mouse',act={},maxSim=0;
+try{var r=JSON.parse(localStorage.getItem(RK)||'null');if(r&&r.rec){rec=Object.assign(rec,r.rec);st=Object.assign(st,r.st||{});if(r.mode)mode=r.mode}else{var o=JSON.parse(localStorage.getItem('cps-rec-v1')||'{}');if(o&&typeof o==='object')rec.mouse=o}}catch(e){}
+function saveRec(){try{localStorage.setItem(RK,JSON.stringify({rec:rec,st:st,mode:mode}))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function n2(x,d){return x.toFixed(d).replace('.',',')}
+function nm(d){return d===180?'Марафон 180 с':d===900?'Ультрамарафон 900 с':d+' с'}
+var MODES=[['mouse','Мышь'],['finger','Палец'],['multi','Ультра мультитач']],HINT={mouse:'Кликайте левой кнопкой мыши. Пробел и Enter тоже считаются.',finger:'Тапайте одним пальцем. Нужен сенсорный экран.',multi:'Тапайте сразу несколькими пальцами: каждое касание засчитывается.'};
+var seg=$('seg'),pad=$('pad'),padt=$('padt'),cv=$('cv'),ctx=cv.getContext('2d'),res=$('res');
+DUR.forEach(function(d){var b=document.createElement('button');b.className='t';b.textContent=d===180?'Марафон 180':d===900?'Ультрамара 900':d;b.dataset.d=d;
+b.onclick=function(){if(state==='run')return;dur=d;reset()};seg.appendChild(b)});
+var dev=$('dev');MODES.forEach(function(m){var b=document.createElement('button');b.className='t';b.textContent=m[1];b.dataset.m=m[0];b.onclick=function(){if(state==='run')return;mode=m[0];saveRec();reset()};dev.appendChild(b)});
+function reset(){cancelAnimationFrame(raf);state='idle';clicks=[];
+pad.className='';padt.textContent=mode==='mouse'?'Кликните здесь, чтобы начать':'Коснитесь здесь, чтобы начать';res.hidden=true;$('hint').textContent=HINT[mode];[].forEach.call(dev.children,function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});maxSim=0;act={};
+$('tl').textContent=n2(dur,1);$('cn').textContent='0';$('cp').textContent='0,0';
+[].forEach.call(seg.children,function(b){b.disabled=false;b.setAttribute('aria-pressed',+b.dataset.d===dur)});
+draw(0);renderRec()}
+function renderRec(){var h='<table><thead><tr><th>Время</th>'+MODES.map(function(m){return '<th>'+(m[0]==='multi'?'Мультитач':m[1])+'</th>'}).join('')+'<th></th></tr></thead><tbody>';
+DUR.forEach(function(d){h+='<tr><td>'+nm(d)+'</td>'+MODES.map(function(m){var v=rec[m[0]]&&rec[m[0]][d];return '<td>'+(v?n2(v,2):'—')+'</td>'}).join('')+'<td><button class="go" data-d="'+d+'">Пройти сейчас!</button></td></tr>'});
+$('recs').innerHTML=h+'</tbody></table>';
+h='<table><thead><tr><th>Способ</th><th>Попыток</th><th>Всего нажатий</th><th>Средний CPS</th><th>Лучший CPS</th></tr></thead><tbody>';
+MODES.forEach(function(m){var s=st[m[0]]||{n:0,c:0,t:0},b=0,R=rec[m[0]]||{};for(var k in R)if(R[k]>b)b=R[k];h+='<tr><td>'+m[1]+'</td><td>'+s.n+'</td><td>'+s.c+'</td><td>'+(s.t?n2(s.c/s.t,2):'—')+'</td><td>'+(b?n2(b,2):'—')+'</td></tr>'});
+$('mystats').innerHTML=h+'</tbody></table>'}
+$('recs').addEventListener('click',function(e){var b=e.target.closest('.go');if(!b||state==='run')return;dur=+b.dataset.d;reset();window.scrollTo(0,0)});
+function click(x,y){
+if(state==='done')return;var now=performance.now();
+if(state==='idle'){state='run';t0=now;clicks=[];pad.className='run';padt.textContent=mode==='mouse'?'Кликайте!':'Тапайте!';
+[].forEach.call(seg.children,function(b){b.disabled=true});raf=requestAnimationFrame(tick)}
+var t=(now-t0)/1000;if(t>dur)return;clicks.push(t);
+if(x!=null){var s=document.createElement('span');s.className='rp';s.style.left=x+'px';s.style.top=y+'px';pad.appendChild(s);setTimeout(function(){s.remove()},520)}}
+pad.addEventListener('pointerdown',function(e){var tch=e.pointerType==='touch',first=!Object.keys(act).length;if(tch)act[e.pointerId]=1;var sim=Object.keys(act).length;if(sim>maxSim&&state!=='done')maxSim=sim;
+var okk=mode==='mouse'?(!tch&&e.button===0):(tch&&(mode==='multi'||first));
+if(!okk){if(mode==='mouse'&&tch)$('hint').textContent='Это касание. Выберите «Палец» или «Ультра мультитач».';else if(mode!=='mouse'&&!tch)$('hint').textContent='Нужен сенсорный экран. Для мыши выберите «Мышь».';return}
+var r=pad.getBoundingClientRect();click(e.clientX-r.left,e.clientY-r.top)});
+addEventListener('pointerup',function(e){delete act[e.pointerId]});addEventListener('pointercancel',function(e){delete act[e.pointerId]});
+pad.addEventListener('contextmenu',function(e){e.preventDefault()});
+pad.addEventListener('keydown',function(e){if(mode==='mouse'&&(e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)click(pad.clientWidth/2,pad.clientHeight/2)}});
+function tick(){var t=Math.min(dur,(performance.now()-t0)/1000);
+$('tl').textContent=n2(dur-t,1);$('cn').textContent=clicks.length;
+$('cp').textContent=n2(t>.3?clicks.length/t:0,1);draw(t);
+if(t>=dur)finish();else raf=requestAnimationFrame(tick)}
+var COL1=[[16,'Топ 1%'],[15,'Топ 2%'],[14,'Топ 4%'],[13,'Топ 6%'],[12,'Топ 9%'],[11,'Топ 15%'],[10,'Топ 22%'],[9,'Топ 31%'],[8,'Выше среднего'],[7,'Среднее'],[6,'Ниже среднего']];
+var COL10=[[12.6,'Топ 1%'],[11.3,'Топ 2%'],[10.2,'Топ 4%'],[9.8,'Топ 6%'],[8.6,'Топ 9%'],[8,'Топ 15%'],[7.2,'Топ 22%'],[6.6,'Топ 31%'],[6.1,'Выше среднего'],[5.4,'Среднее'],[5,'Ниже среднего']];
+var COLM=[[10.7,'Топ 1%'],[10.1,'Топ 2%'],[9.7,'Топ 4%'],[9.5,'Топ 6%'],[8.2,'Топ 9%'],[7.8,'Топ 15%'],[7,'Топ 22%'],[6.5,'Топ 31%'],[5.2,'Выше среднего'],[5,'Среднее'],[4.2,'Ниже среднего']];
+function rank(c){var T=dur<5?COL1:dur>=180?COLM:COL10;for(var i=0;i<T.length;i++)if(c>=T[i][0])return T[i][1];return 'Ниже среднего'}
+function finish(){state='done';pad.className='done';padt.textContent='Время вышло';
+[].forEach.call(seg.children,function(b){b.disabled=false});
+var c=clicks.length/dur,R=rec[mode]=rec[mode]||{},best=R[dur]||0,nw=c>best,S=st[mode]=st[mode]||{n:0,c:0,t:0};S.n++;S.c+=clicks.length;S.t+=dur;if(nw)R[dur]=c;saveRec();renderRec();
+$('rc').textContent=n2(c,2);$('rt').textContent=mode==='mouse'?'У вас кликов в секунду:':'У вас касаний в секунду:';$('rl').textContent=clicks.length+(mode==='mouse'?' кликов за ':' касаний за ')+dur+' с'+(mode==='multi'?'. Одновременно пальцев: '+maxSim:'');
+$('rr').textContent=(mode==='mouse'?rank(c):'')+(nw?(mode==='mouse'?'. ':'')+'Новый рекорд!':'');res.hidden=false;
+$('cn').textContent=clicks.length;$('cp').textContent=n2(c,1)}
+function series(upto){var p=[],lo=0,hi=0,n=clicks.length,step=Math.max(.25,dur/240),W=Math.max(1,step);
+for(var t=step;t<=upto+1e-9;t+=step){var w=Math.min(W,t);while(hi<n&&clicks[hi]<=t)hi++;while(lo<n&&clicks[lo]<=t-w)lo++;p.push([t,(hi-lo)/w])}return p}
+function draw(t){var w=cv.clientWidth,h=cv.clientHeight;if(!w)return;var d=Math.min(2,window.devicePixelRatio||1);
+if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+var cs=getComputedStyle(document.documentElement),ink=cs.getPropertyValue('--ink').trim(),ln=cs.getPropertyValue('--line').trim(),mu=cs.getPropertyValue('--mute').trim();
+ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);
+var pts=series(t),mx=10;pts.forEach(function(q){if(q[1]>mx)mx=q[1]});mx=Math.ceil(mx/2)*2;
+var L=28,B=h-4,T=10,pw=w-L-4,ph=B-T;
+ctx.font='11px Onest,system-ui,sans-serif';ctx.fillStyle=mu;ctx.textAlign='right';ctx.lineWidth=1;ctx.strokeStyle=ln;
+for(var i=0;i<=2;i++){var y=B-ph*i/2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(w,y);ctx.stroke();ctx.fillText(Math.round(mx*i/2),L-6,y+4)}
+if(pts.length<2)return;
+function X(q){return L+pw*q[0]/dur}function Y(q){return B-ph*q[1]/mx}
+ctx.beginPath();ctx.moveTo(X(pts[0]),B);pts.forEach(function(q){ctx.lineTo(X(q),Y(q))});ctx.lineTo(X(pts[pts.length-1]),B);ctx.closePath();
+ctx.globalAlpha=.1;ctx.fillStyle=ink;ctx.fill();ctx.globalAlpha=1;
+ctx.beginPath();pts.forEach(function(q,i){i?ctx.lineTo(X(q),Y(q)):ctx.moveTo(X(q),Y(q))});ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.lineJoin='round';ctx.stroke()}
+$('again').onclick=function(){reset();window.scrollTo(0,0)};
+$('reset').onclick=function(){reset()};
+var rb=$('rst'),rt;
+rb.onclick=function(){if(rb.dataset.arm){clearTimeout(rt);delete rb.dataset.arm;rb.textContent='Сбросить все рекорды';rec={};saveRec();renderRec()}
+else{rb.dataset.arm=1;rb.textContent='Стереть все рекорды? Нажмите ещё раз';rt=setTimeout(function(){delete rb.dataset.arm;rb.textContent='Сбросить все рекорды'},3500)}};
+addEventListener('resize',function(){draw(state==='idle'?0:Math.min(dur,(state==='done'?dur:(performance.now()-t0)/1000)))});
+reset();
+})();
+</script>
+</body>
+</html>
